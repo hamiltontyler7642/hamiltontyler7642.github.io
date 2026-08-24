@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临海论坛-本地生活指南|热门社区交流</title>
+    <meta name="description" content="临海论坛是临海地区人气最高的本地生活交流社区，涵盖民生话题、美食探店、旅游攻略、房产信息等多元板块。这里汇聚真实本地用户，分享临海新鲜事。无论您是本地居民还是外地游客，都能找到有价值的信息。欢迎来临海论坛，探索精彩临海生活！">
+    <meta name="keywords" content="临海论坛,临海社区,临海本地生活,临海美食,临海旅游,临海房产,临海新闻">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== 全局变量 & 重置 ===== */
+        :root {
+            --primary: #0C4A6E;
+            --primary-light: #0EA5E9;
+            --accent: #F59E0B;
+            --bg: #F0F9FF;
+            --surface: rgba(255, 255, 255, 0.85);
+            --text-primary: #0F172A;
+            --text-secondary: #5B6B7C;
+            --card-dark: rgba(15, 23, 42, 0.88);
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 6px 30px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-size: 17px;
+            --line-height: 1.9;
+            --nav-h: 68px;
+            --container: 1200px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-h);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            background: var(--bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* ===== 粒子背景 ===== */
+        #particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 50%, #BAE6FD 100%);
+        }
+        /* ===== 导航栏 ===== */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-h);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+        .site-nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+        .nav-inner {
+            max-width: var(--container);
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(12, 74, 110, 0.3);
+        }
+        .nav-logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .nav-logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .nav-logo-text span {
+            color: var(--primary);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        /* ===== 通用容器 ===== */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section {
+            padding: 96px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+        .section-header h2 .highlight {
+            color: var(--primary);
+        }
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-top: 12px;
+        }
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            margin: 20px auto 0;
+        }
+        /* ===== Banner ===== */
+        .banner {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-h);
+            overflow: hidden;
+            background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 50%, #7DD3FC 100%);
+        }
+        .banner .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: floatOrb 8s ease-in-out infinite alternate;
+        }
+        .banner .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-light);
+            top: -80px;
+            left: -50px;
+        }
+        .banner .orb-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent);
+            bottom: -60px;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        .banner .orb-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            top: 20%;
+            right: -40px;
+            animation-delay: 4s;
+        }
+        @keyframes floatOrb {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-24px) scale(1.05);
+            }
+        }
+        .banner-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 560px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+        .banner-tag::after {
+            content: '→';
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        .banner-tag:hover::after {
+            transform: translateX(4px);
+        }
+        .banner h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        .banner-desc {
+            font-size: 17px;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .banner-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 16px rgba(12, 74, 110, 0.25);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(12, 74, 110, 0.35);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(12, 74, 110, 0.3);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        .banner-right {
+            flex: 1;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+        }
+        /* 显示器窗口 */
+        .monitor-window {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-radius: 20px;
+            border: 6px solid #1E293B;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        .monitor-topbar {
+            background: #1E293B;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .monitor-topbar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .monitor-topbar .dot-red {
+            background: #EF4444;
+        }
+        .monitor-topbar .dot-yellow {
+            background: #F59E0B;
+        }
+        .monitor-topbar .dot-green {
+            background: #10B981;
+        }
+        .monitor-body {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: linear-gradient(135deg, #F8FAFC, #E0F2FE);
+        }
+        .monitor-side {
+            width: 30%;
+        }
+        .monitor-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .monitor-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .monitor-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .monitor-chart {
+            width: 120px;
+            height: 120px;
+        }
+        .monitor-chart svg {
+            width: 100%;
+            height: 100%;
+        }
+        .monitor-stats {
+            width: 28%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .monitor-stat {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .monitor-stat b {
+            display: block;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        /* ===== 核心优势 ===== */
+        #section-advantage {
+            background: transparent;
+            position: relative;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .advantage-card {
+            background: var(--card-dark);
+            border-radius: var(--radius-pill);
+            padding: 40px 32px;
+            color: white;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -40%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+        }
+        .advantage-card:hover::before {
+            transform: scale(2);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), #38BDF8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 26px;
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+        /* ===== 精选视频 ===== */
+        #section-video {
+            background: #fff;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .video-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(12, 74, 110, 0.15);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, #38BDF8, #818CF8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-cat {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+        .play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 18px solid var(--primary);
+            border-top: 11px solid transparent;
+            border-bottom: 11px solid transparent;
+            margin-left: 4px;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.12);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 14px;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+            min-height: 42px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-card .tag,
+        .video-card .tag-video {
+            display: inline-block;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 14px;
+            margin-right: 6px;
+        }
+        .video-card .tag {
+            background: #F1F5F9;
+            color: var(--text-secondary);
+        }
+        .video-card .tag-video {
+            background: var(--primary);
+            color: white;
+        }
+        /* ===== 相关资讯 ===== */
+        #section-news {
+            background: #F8FAFC;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(12, 74, 110, 0.12);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 54px;
+        }
+        .news-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            padding-top: 16px;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .news-link:hover {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+        /* ===== FAQ ===== */
+        #section-faq {
+            background: #fff;
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(12, 74, 110, 0.12);
+        }
+        .faq-question {
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+            user-select: none;
+        }
+        .faq-question i {
+            font-size: 20px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        .faq-toggle-icon {
+            margin-left: auto;
+            font-size: 18px;
+            color: var(--text-secondary);
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            padding: 0 28px 24px 68px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            display: none;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        .faq-answer p {
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 14px;
+        }
+        .faq-answer p::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        /* ===== 评论留言 ===== */
+        #section-comment {
+            background: #F0F9FF;
+        }
+        .comment-wrapper {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .comment-form-col {
+            width: 360px;
+            flex-shrink: 0;
+        }
+        .comment-form-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 16px;
+            transition: var(--transition);
+            background: #fff;
+            resize: vertical;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(12, 74, 110, 0.1);
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+        }
+        .comment-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .comment-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+        }
+        .comment-list-col {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-list {
+            max-height: 620px;
+            overflow-y: auto;
+            padding-right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 6px;
+        }
+        .comment-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 3px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        .comment-card:hover {
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), #38BDF8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-nickname {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-left: auto;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 14px;
+            background: #F1F5F9;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .comment-body {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .comment-footer .reply-btn {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .comment-footer .reply-btn:hover {
+            color: var(--accent);
+        }
+        .comment-footer .like-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-footer .like-btn:hover {
+            color: #EF4444;
+        }
+        .load-more-hint {
+            text-align: center;
+            padding: 20px 0 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .load-more-hint:hover {
+            color: var(--primary);
+        }
+        .load-more-hint i {
+            display: block;
+            animation: bounceDown 1.5s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: #0F172A;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 48px 0 30px;
+        }
+        .footer-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+        .footer-logo span {
+            color: var(--primary-light);
+        }
+        .footer-desc {
+            font-size: 14px;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+        }
+        .footer-copy {
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .banner-inner {
+                flex-direction: column;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+            .banner-right {
+                max-width: 420px;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form-col {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .nav-toggle {
+                display: block;
+            }
+            .nav-menu.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-h);
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                padding: 24px;
+                gap: 16px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 20px 20px;
+            }
+            .banner {
+                height: auto;
+                min-height: 600px;
+            }
+            .banner h1 {
+                font-size: 32px;
+            }
+            .banner-desc {
+                font-size: 16px;
+            }
+            .section {
+                padding: 64px 0;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-question {
+                font-size: 15px;
+                padding: 18px;
+            }
+            .faq-answer {
+                padding: 0 18px 18px 18px;
+            }
+            .monitor-window {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            .banner-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                justify-content: center;
+            }
+            .video-thumbnail {
+                height: 160px;
+            }
+        }
+        /* ===== 动画 ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* ===== 滚动进度条 ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 1001;
+            border-radius: 0 2px 2px 0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-bg"></canvas>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="site-nav" id="siteNav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
+                </span>
+                <span class="nav-logo-text">临海<span>论坛</span></span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#banner">首页</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">留言互动</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">☰</button>
+        </div>
+    </nav>
+    <!-- ==================== 首屏 Banner ==================== -->
+    <section class="banner" id="banner">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="banner-inner">
+            <div class="banner-left">
+                <span class="banner-tag">临海本地生活指南</span>
+                <h1>发现临海<br>精彩生活</h1>
+                <p class="banner-desc">临海论坛为您提供本地资讯、美食推荐、旅游攻略等一站式生活服务，让您快速融入临海本地生活圈。</p>
+                <div class="banner-tags">
+                    <span>本地资讯</span>
+                    <span>美食探店</span>
+                    <span>旅游攻略</span>
+                    <span>房产信息</span>
+                </div>
+                <div class="banner-buttons">
+                    <a href="#section-advantage" class="btn btn-primary">立即体验</a>
+                    <a href="#section-video" class="btn btn-outline">了解更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="monitor-window">
+                    <div class="monitor-topbar">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="monitor-body">
+                        <div class="monitor-side">
+                            <div class="monitor-icon">临</div>
+                            <div class="monitor-name">临海论坛</div>
+                        </div>
+                        <div class="monitor-center">
+                            <div class="monitor-chart">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" fill="none" stroke="#E2E8F0" stroke-width="10"/>
+                                    <circle cx="60" cy="60" r="50" fill="none" stroke="url(#grad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="235" stroke-dashoffset="60" id="ringChart"/>
+                                    <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#0EA5E9;stop-opacity:1"/>
+                                        <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:1"/>
+                                    </linearGradient></defs>
+                                    <text x="60" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">85%</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="monitor-stats">
+                            <div class="monitor-stat"><b>12,580</b>注册用户</div>
+                            <div class="monitor-stat"><b>3,256</b>今日帖子</div>
+                            <div class="monitor-stat"><b>95%</b>满意度</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 核心优势 ==================== -->
+    <section class="section" id="section-advantage">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择<span class="highlight">临海论坛</span></h2>
+                <p>六大核心优势，打造临海最具价值的本地生活平台</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">⚡</div>
+                    <h3>本地资讯速递</h3>
+                    <p>实时推送临海新闻动态，让你第一时间了解城市变化与民生热点。</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">💬</div>
+                    <h3>社区互动交流</h3>
+                    <p>连接临海本地网友，在这里讨论热点话题、分享生活经验，结识志同道合的朋友。</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">🍜</div>
+                    <h3>美食探店分享</h3>
+                    <p>汇集临海特色餐厅与巷弄小吃，带你尝遍本地最地道的风味美食。</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">🗺️</div>
+                    <h3>旅游攻略指南</h3>
+                    <p>热门景点、小众打卡地的实用旅行指南，助你畅游临海每一处风景。</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">🏠</div>
+                    <h3>房产信息平台</h3>
+                    <p>掌握临海楼市动态，提供最新房源信息与租房买房指导，让安居更轻松。</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">🛎️</div>
+                    <h3>便民服务助手</h3>
+                    <p>一站式获取生活服务信息，涵盖交通出行、教育医疗、办事指南等民生服务。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 精选视频 ==================== -->
+    <section class="section" id="section-video" style="background: #fff;">
+        <div class="container">
+            <div class="section-header">
+                <h2><span class="highlight">精选视频</span> 推荐</h2>
+                <p>用镜头记录临海的每一个精彩瞬间</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card fade-in">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #0EA5E9, #6366F1);">
+                        <span class="video-cat">📹 城市观光</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">08:32</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">临海古城一日游全记录</h3>
+                        <p class="video-desc">穿越千年古城，感受临海深厚的历史文化底蕴与市井烟火气。</p>
+                        <div class="video-meta"><span>👁 1.2万</span><span>👍 368</span></div>
+                        <span class="tag-video">热门推荐</span>
+                        <span class="tag">古城</span>
+                        <span class="tag">旅行</span>
+                    </div>
+                </div>
+                <div class="video-card fade-in">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #F59E0B, #EF4444);">
+                        <span class="video-cat">🍜 美食探店</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">12:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">临海美食地图：必吃小吃TOP10</h3>
+                        <p class="video-desc">蛋清羊尾、麦油脂、糟羹...盘点临海不可错过的地道小吃。</p>
+                        <div class="video-meta"><span>👁 2.3万</span><span>👍 890</span></div>
+                        <span class="tag-video">人气美食</span>
+                        <span class="tag">小吃</span>
+                    </div>
+                </div>
+                <div class="video-card fade-in">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #10B981, #0D9488);">
+                        <span class="video-cat">🏛️ 文化探访</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">06:18</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">临海紫阳街深度探访</h3>
+                        <p class="video-desc">走进千年古街紫阳街，探寻老街背后的故事与记忆。</p>
+                        <div class="video-meta"><span>👁 8,640</span><span>👍 215</span></div>
+                        <span class="tag">人文</span>
+                        <span class="tag">历史</span>
+                    </div>
+                </div>
+                <div class="video-card fade-in">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #8B5CF6, #D946EF);">
+                        <span class="video-cat">🚁 航拍风光</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">04:57</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">临海东湖全景航拍</h3>
+                        <p class="video-desc">换个角度俯瞰东湖，湖光山色尽收眼底，美不胜收。</p>
+                        <div class="video-meta"><span>👁 1.5万</span><span>👍 452</span></div>
+                        <span class="tag">航拍</span>
+                        <span class="tag">风景</span>
+                    </div>
+                </div>
+                <div class="video-card fade-in">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #0EA5E9, #22D3EE);">
+                        <span class="video-cat">📊 城市发展</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">15:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">临海最新城市规划解读</h3>
+                        <p class="video-desc">深度解析临海未来城市发展蓝图，带你看到不一样的临海。</p>
+                        <div class="video-meta"><span>👁 5.6万</span><span>👍 1.2万</span></div>
+                        <span class="tag-video">深度解读</span>
+                        <span class="tag">规划</span>
+                    </div>
+                </div>
+                <div class="video-card fade-in">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #F59E0B, #F97316);">
+                        <span class="video-cat">⛰️ 周边游</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">07:42</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">临海周边游：桃渚古城探秘</h3>
+                        <p class="video-desc">距离临海不远的桃渚古城，保留着完整的抗倭古城墙。</p>
+                        <div class="video-meta"><span>👁 7,320</span><span>👍 168</span></div>
+                        <span class="tag">古城</span>
+                        <span class="tag">周边</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 相关资讯 ==================== -->
+    <section class="section" id="section-news" style="background: #F8FAFC;">
+        <div class="container">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p>了解临海最新动态，不错过每一个重要时刻</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-grid">
+                <div class="news-card fade-in">
+                    <span class="news-date">2026-04-15</span>
+                    <h3 class="news-title">临海市启动古城保护修缮工程</h3>
+                    <p>临海古城墙及紫阳街历史街区将进行为期一年的保护性修缮，最大限度保留古城风貌。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card fade-in">
+                    <span class="news-date">2026-04-08</span>
+                    <h3 class="news-title">临海新增三条公交路线正式运营</h3>
+                    <p>新路线覆盖城东新区、工业园区及多个新建住宅小区，市民出行更加便利。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card fade-in">
+                    <span class="news-date">2026-03-28</span>
+                    <h3 class="news-title">临海美食文化节4月在灵湖广场开幕</h3>
+                    <p>百余种临海特色美食、非遗手工技艺展览、文艺演出等你来体验，共赴一场味蕾与文化之旅。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card fade-in">
+                    <span class="news-date">2026-03-20</span>
+                    <h3 class="news-title">临海楼市"小阳春"行情显现</h3>
+                    <p>今年3月以来临海新房成交量环比上涨约30%，二手房带看量明显增加，市场逐步回暖。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card fade-in">
+                    <span class="news-date">2026-03-12</span>
+                    <h3 class="news-title">临海云计算产业园正式落地</h3>
+                    <p>总投资超50亿元的云计算产业园将落户临海经济开发区，预计带动上万个就业岗位。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card fade-in">
+                    <span class="news-date">2026-03-05</span>
+                    <h3 class="news-title">临海马拉松报名通道已开启</h3>
+                    <p>今年临海马拉松将于5月18日开跑，设全程、半程及欢乐跑三个项目，报名通道正式开放。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 常见问题 FAQ ==================== -->
+    <section class="section" id="section-faq" style="background: #fff;">
+        <div class="container">
+            <div class="section-header">
+                <h2>常见问题</h2>
+                <p>关于临海论坛，你想知道的都在这里</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question" data-index="0">
+                        <i class="fa-solid fa-circle-info"></i>
+                        临海论坛是什么类型的平台？
+                        <span class="faq-toggle-icon">＋</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>临海论坛是临海地区领先的本地生活社区平台。</p>
+                        <p>平台定位为连接本地居民与外地游客的一站式生活服务枢纽。</p>
+                        <p>覆盖资讯、美食、旅游、房产、求职、二手交易等多个垂直领域。</p>
+                        <p>采用论坛+门户的混合形态，兼顾深度交流与信息发布的便捷性。</p>
+                        <p>自上线以来，已积累注册用户超过10万，日均发帖量3000+。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-index="1">
+                        <i class="fa-solid fa-layer-group"></i>
+                        临海论坛有哪些主要板块？
+                        <span class="faq-toggle-icon">＋</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>平台设置资讯、美食、旅游、房产、求职、教育、医疗、同城等十余个主板块。</p>
+                        <p>美食板块汇集商家入驻与用户探店测评，形成本地最具影响力的美食口碑库。</p>
+                        <p>旅游板块提供临海及周边景区攻略、路线规划、民宿推荐。</p>
+                        <p>房产板块包含新房、二手房、租房信息，以及楼市行情分析。</p>
+                        <p>同城板块支持二手交易、交友活动、便民问答等本地生活服务。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-index="2">
+                        <i class="fa-solid fa-user-plus"></i>
+                        临海论坛需要注册才能浏览吗？
+                        <span class="faq-toggle-icon">＋</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>普通用户无需注册即可浏览大部分公开内容。</p>
+                        <p>发帖、评论、点赞、收藏等互动功能需免费注册账号后使用。</p>
+                        <p>支持手机号、微信、QQ三种快捷注册方式，30秒即可完成。</p>
+                        <p>部分商家入驻板块和房产经纪人认证需要额外资质审核。</p>
+                        <p>注册后还可以订阅感兴趣板块的推送通知，及时获取更新。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-index="3">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        临海论坛如何保障信息真实性？
+                        <span class="faq-toggle-icon">＋</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>实行"实名认证+手机绑定"双轨制，所有发帖用户均需完成身份验证。</p>
+                        <p>平台运营团队24小时在线巡查，设有AI风控系统智能过滤垃圾信息与谣言。</p>
+                        <p>开通了"曝光台"板块，用户可对其他用户发布的不实信息进行举报。</p>
+                        <p>与临海本地网信办合作建立信息快速核查机制，重大信息发布前须人工复核。</p>
+                        <p>对于虚假信息发布者，平台将依据规则进行警告、限流直至封号处理。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-index="4">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        临海论坛有手机客户端吗？
+                        <span class="faq-toggle-icon">＋</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>临海论坛官方APP"临海圈"已在各大应用商店上架。</p>
+                        <p>APP端支持消息推送、快速发布、扫码登录、语音发帖等便捷功能。</p>
+                        <p>小程序版本同步上线，微信搜索"临海论坛"即可免安装使用。</p>
+                        <p>移动端与PC端数据完全同步，账号信息与收藏记录实时互通。</p>
+                        <p>APP用户还可享受专属优惠券、线下活动优先报名等额外权益。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-index="5">
+                        <i class="fa-solid fa-headset"></i>
+                        临海论坛如何联系管理员？
+                        <span class="faq-toggle-icon">＋</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>用户可通过站内私信"论坛客服"账号直接发送问题反馈。</p>
+                        <p>官方邮箱 service@linhai-bbs.com 提供24小时邮件支持。</p>
+                        <p>开设了"建议反馈"专区，收集用户意见与建议，每条必读必回。</p>
+                        <p>紧急问题可拨打客服热线 0576-8888-6666（工作日9:00-18:00）。</p>
+                        <p>官方QQ群号 987654321，加入后可与其他用户及管理团队实时交流。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 评论留言 ==================== -->
+    <section class="section" id="section-comment" style="background: #F0F9FF;">
+        <div class="container">
+            <div class="section-header">
+                <h2>留言互动</h2>
+                <p>欢迎留下您的宝贵意见与建议</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="comment-wrapper">
+                <div class="comment-form-col">
+                    <div class="comment-form-card">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--text-primary);">发布留言</h3>
+                        <input type="text" placeholder="你的昵称" maxlength="20">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="comment-submit">↑ 发布留言</button>
+                    </div>
+                </div>
+                <div class="comment-list-col">
+                    <div class="comment-list" id="commentList"></div>
+                    <div class="load-more-hint">
+                        向下滑动查看更多留言
+                        <i>↓</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-logo">临海<span>论坛</span></div>
+            <p class="footer-desc">临海论坛 - 临海人自己的网上家园。连接本地居民，传播临海声音，服务临海生活。</p>
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">联系方式</a>
+                <a href="#">隐私政策</a>
+                <a href="#">服务协议</a>
+                <a href="#">帮助中心</a>
+            </div>
+            <p class="footer-copy">© 2020-2026 临海论坛 linhai-bbs.com 版权所有 浙ICP备2026xxxx号</p>
+            <p class="footer-copy" style="border-top: none; margin-top: 4px; padding-top: 0;">本站所有内容仅供参考，如涉及侵权行为请及时联系我们删除。</p>
+        </div>
+    </footer>
+    <!-- ==================== 结构化数据 JSON-LD ==================== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "临海论坛是什么类型的平台？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "临海论坛是临海地区领先的本地生活社区平台，定位为连接本地居民与外地游客的一站式生活服务枢纽，覆盖资讯、美食、旅游、房产、求职等多个垂直领域。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "临海论坛有哪些主要板块？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "平台设置资讯、美食、旅游、房产、求职、教育、医疗、同城等十余个主板块，涵盖本地生活相关各个方面。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "临海论坛需要注册才能浏览吗？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "普通用户无需注册即可浏览大部分公开内容，但发帖、评论、点赞等互动功能需免费注册账号后使用。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "临海论坛如何保障信息真实性？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "实行实名认证+手机绑定双轨制，平台运营团队24小时在线巡查，并与临海本地网信办建立信息快速核查机制。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "临海论坛有手机客户端吗？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "临海论坛官方APP'临海圈'已在各大应用商店上架，小程序版本同步上线，移动端与PC端数据完全同步。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "临海论坛如何联系管理员？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "用户可通过站内私信'论坛客服'、发送邮件至service@linhai-bbs.com、在'建议反馈'专区留言或拨打客服热线0576-8888-6666联系管理团队。"
+            }
+        }]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "临海古城一日游全记录",
+        "description": "穿越千年古城，感受临海深厚的历史文化底蕴与市井烟火气。",
+        "thumbnailUrl": "https://linhai-bbs.com/images/video-guocheng.jpg",
+        "uploadDate": "2026-03-18T10:30:00+08:00",
+        "contentUrl": "https://linhai-bbs.com/video/guocheng"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "临海市启动古城保护修缮工程",
+        "datePublished": "2026-04-15",
+        "description": "临海古城墙及紫阳街历史街区将进行为期一年的保护性修缮，最大限度保留古城风貌。",
+        "articleSection": "本地资讯"
+    }
+    </script>
+    <!-- ==================== 自定义脚本 ==================== -->
+    <script>
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particles-bg');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let W, H;
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            const PARTICLE_COUNT = Math.min(60, W / 20);
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: Math.random() * 2.5 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    speedY: (Math.random() - 0.5) * 0.3,
+                    opacity: Math.random() * 0.5 + 0.2,
+                });
+            }
+            function drawParticles() {
+                ctx.clearRect(0, 0, W, H);
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    if (p.x < 0 || p.x > W) p.speedX *= -1;
+                    if (p.y < 0 || p.y > H) p.speedY *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(14, 165, 233, ${p.opacity})`;
+                    ctx.fill();
+                });
+                // 连线
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(14, 165, 233, ${0.12 * (1 - dist / 120)})`;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+        })();
+        // ===== 导航栏滚动效果 =====
+        const nav = document.getElementById('siteNav');
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', function() {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+            // 滚动进度条
+            const total = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
+        });
+        // ===== 移动端菜单 =====
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        navToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('open');
+        });
+        // ===== FAQ 手风琴 =====
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                // 全部折叠
+                faqItems.forEach(i => i.classList.remove('active'));
+                // 如果之前没展开，则展开当前
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        // ===== 环形仪表盘动画 =====
+        const ringChart = document.getElementById('ringChart');
+        if (ringChart) {
+            let currentOffset = 235;
+            const targetOffset = 60;
+            const startTime = performance.now();
+            const duration = 1500;
+            function animateRing(time) {
+                const elapsed = time - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                currentOffset = 235 - (235 - targetOffset) * eased;
+                ringChart.style.strokeDashoffset = currentOffset;
+                if (progress < 1) {
+                    requestAnimationFrame(animateRing);
+                }
+            }
+            requestAnimationFrame(animateRing);
+        }
+        // ===== 淡入动画 =====
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        fadeEls.forEach(el => observer.observe(el));
+        // ===== 评论模块 =====
+        // 生成50条评论数据
+        const commentData = [
+            { nickname: '临海小灵通', time: '2026-04-18 14:23', tag: '热议', content: '临海论坛是我每天必刷的平台，资讯更新太快了！昨天发的美食探店帖今天就有十几个人回复了。', likes: 328, replies: 45 },
+            { nickname: '古城听雨', time: '2026-04-18 13:56', tag: '好评', content: '论坛的旅游攻略板块做得太好了，上周末去的紫阳街就是看了一个网友的详细路线推荐，完全避开了人流高峰。', likes: 156, replies: 12 },
+            { nickname: '东海渔夫', time: '2026-04-18 13:12', tag: '讨论', content: '你们觉得临海哪家海鲜面最好吃？我投人民路的老张面馆一票！', likes: 89, replies: 32 },
+            { nickname: '江南烟雨', time: '2026-04-18 12:45', tag: '精彩', content: '看到论坛上有人分享了东湖的航拍视频，太震撼了，原来我们的城市这么美！', likes: 267, replies: 18 },
+            { nickname: '风一样的汉子', time: '2026-04-18 12:02', tag: '观点', content: '房产板块的分析帖子很专业，最近想买房的建议去看看，少走不少弯路。', likes: 94, replies: 7 },
+            { nickname: '柠檬味少女', time: '2026-04-18 11:30', tag: '好评', content: '论坛氛围很好，大家都很友善，上次求助一个社保问题，好几个人热心地回答了我，太感动了！', likes: 201, replies: 15 },
+            { nickname: '老临海人', time: '2026-04-18 10:48', tag: '理性', content: '作为一个在临海生活了50年的人，很高兴看到论坛能把这几年城市的变化记录下来，很珍贵。', likes: 412, replies: 28 },
+            { nickname: '青春不散场', time: '2026-04-18 10:15', tag: '催更', content: '美食板块的编辑们能不能多出一些关于夜宵的推荐？晚上加班回来不知道吃什么！', likes: 73, replies: 9 },
+            { nickname: '画画的北北', time: '2026-04-18 09:42', tag: '精彩', content: '在论坛上认识了一个会画画的网友，我们约着一起画了临海的风景，这种感觉真好。', likes: 145, replies: 11 },
+            { nickname: '阿强爱生活', time: '2026-04-18 09:05', tag: '讨论', content: '求助：临海哪里有靠谱的宠物医院？我家猫最近不太舒服，急！', likes: 42, replies: 23 },
+            { nickname: '月光海岸', time: '2026-04-18 08:30', tag: '好评', content: '论坛的APP界面很清爽，没有乱七八糟的广告弹窗，用起来很舒服。', likes: 88, replies: 3 },
+            { nickname: '行者无疆', time: '2026-04-18 07:52', tag: '热门', content: '昨天发的临海骑行路线贴，没想到这么多同好，准备组织一次线下骑行活动，想参加的留言！', likes: 234, replies: 56 },
+            { nickname: '云淡风轻', time: '2026-04-17 22:14', tag: '热议', content: '关于临海小学学区房划片的帖子讨论得好激烈，大家各有各的道理，还是等官方公布吧。', likes: 167, replies: 41 },
+            { nickname: '蓝天白云', time: '2026-04-17 21:35', tag: '观点', content: '论坛上有人说临海地铁规划的事，其实我觉得轻轨先通起来就很不错了，慢慢来。', likes: 56, replies: 14 },
+            { nickname: '奶茶三分糖', time: '2026-04-17 20:56', tag: '好评', content: '看到一个网友分享的临海拍照打卡点合集，简直是宝藏帖子，已收藏！', likes: 189, replies: 6 },
+            { nickname: '东北人在临海', time: '2026-04-17 20:12', tag: '讨论', content: '来临海工作一年了，论坛让我认识了很多本地的朋友，也慢慢爱上了这座城。', likes: 203, replies: 22 },
+            { nickname: '小城故事多', time: '2026-04-17 19:28', tag: '精彩', content: '谁能想到随手在论坛发的一张晚霞照片，居然被推荐到了首页，还上了热搜，太惊喜了！', likes: 367, replies: 48 },
+            { nickname: '拾光者', time: '2026-04-17 18:44', tag: '理性', content: '建议大家理性看待论坛上的房价讨论，多参考官方的数据和专业机构的分析。', likes: 78, replies: 8 },
+            { nickname: '大海的味道', time: '2026-04-17 18:00', tag: '热门', content: '新到的梭子蟹哪里买最划算？论坛里的海鲜达人快来指点一下！', likes: 102, replies: 34 },
+            { nickname: '追风少年', time: '2026-04-17 17:23', tag: '催更', content: '骑行板块什么时候组织新活动啊？上次的活动太精彩了，还没过瘾！', likes: 65, replies: 11 },
+            { nickname: '温柔以待', time: '2026-04-17 16:40', tag: '好评', content: '在论坛的二手板块卖掉了不用的相机，和买家约在临海大道当面交易，非常顺利。', likes: 57, replies: 0 },
+            { nickname: '城市猎人', time: '2026-04-17 15:58', tag: '讨论', content: '临海的最佳观日出的地点，我提名括苍山！有人一起去看吗？', likes: 146, replies: 29 },
+            { nickname: '兰花草', time: '2026-04-17 15:12', tag: '热议', content: '论坛上那位分享临海农村老屋改造的博主，你的帖子太好了，希望多发一些！', likes: 278, replies: 15 },
+            { nickname: '一叶知秋', time: '2026-04-17 14:26', tag: '观点', content: '我觉得临海的公共交通越来越方便了，这次新增的几条公交线路确实解决了市民出行难题。', likes: 84, replies: 5 },
+            { nickname: '星空的旋律', time: '2026-04-17 13:47', tag: '好评', content: '客服小姐姐回复问题很快，而且态度特别好，点个赞。', likes: 39, replies: 2 },
+            { nickname: '骑驴看唱本', time: '2026-04-17 13:00', tag: '精彩', content: '论坛真是一个宝藏平台，竟然有人在上面分享自己做的临海历史电子地图，太牛了！', likes: 321, replies: 24 },
+            { nickname: '海阔天空', time: '2026-04-17 12:18', tag: '讨论', content: '周末想去临海周边的古村落逛逛，有没有推荐的小众地方？在线等。', likes: 51, replies: 18 },
+            { nickname: '山高水长', time: '2026-04-17 11:32', tag: '理性', content: '大家讨论归讨论，不要人身攻击。论坛是交流的地方，保持文明很重要。', likes: 96, replies: 7 },
+            { nickname: '懒洋洋的猫', time: '2026-04-17 10:52', tag: '热门', content: '发现论坛新上线的星座运势板块好有趣！虽然是娱乐，但每天看看心情也好。', likes: 68, replies: 12 },
+            { nickname: '奋斗的小鸟', time: '2026-04-17 10:05', tag: '好评', content: '通过论坛的求职板块找到了一份满意的工作，特来还愿！感谢平台！', likes: 532, replies: 35 },
+            { nickname: '落花生', time: '2026-04-17 09:20', tag: '讨论', content: '临海有哪些适合带孩子去玩的地方？求各位宝妈宝爸推荐！', likes: 72, replies: 26 },
+            { nickname: '风吹过的街道', time: '2026-04-17 08:45', tag: '热议', content: '看到论坛上有人说临海老城区要改造了，希望改造的同时保留古城的韵味。', likes: 198, replies: 33 },
+            { nickname: '岁月静好', time: '2026-04-16 22:36', tag: '精彩', content: '论坛的摄影板块高手如云，每次看帖子都是一种视觉享受。', likes: 112, replies: 4 },
+            { nickname: '奔跑的蜗牛', time: '2026-04-16 21:58', tag: '催更', content: '希望论坛能多出一些关于临海本地创业故事的分享，很励志！', likes: 45, replies: 6 },
+            { nickname: '半夏微凉', time: '2026-04-16 21:11', tag: '讨论', content: '大家有没有推荐的临海甜品店呀？周末想去打卡。', likes: 38, replies: 17 },
+            { nickname: '清风徐来', time: '2026-04-16 20:20', tag: '好评', content: '论坛真的是临海人的精神家园，不管身在何处，打开论坛就像回到了临海。', likes: 289, replies: 21 },
+            { nickname: '江山如画', time: '2026-04-16 19:35', tag: '观点', content: '关于临海旅游开发，我觉得应该走精致化路线，不要过度商业化。', likes: 87, replies: 9 },
+            { nickname: '小确幸', time: '2026-04-16 18:50', tag: '精彩', content: '在论坛参加了一次线下读书会，认识了很多有趣的朋友，这样的活动请多多举办！', likes: 134, replies: 16 },
+            { nickname: '沧海一声笑', time: '2026-04-16 18:02', tag: '讨论', content: '临海的灵湖景区晚上有音乐喷泉，强烈推荐大家去看看！', likes: 75, replies: 5 },
+            { nickname: '梦里水乡', time: '2026-04-16 17:14', tag: '热门', content: '论坛里有人发帖说自己家的橘子熟了，免费送给大家品尝，临海人真是热情！', likes: 410, replies: 38 },
+            { nickname: '大漠孤烟', time: '2026-04-16 16:28', tag: '热议', content: '外地的朋友问临海有什么好玩的，我直接把论坛上的攻略贴转给他了，太全了！', likes: 98, replies: 3 },
+            { nickname: '晨曦微露', time: '2026-04-16 15:42', tag: '好评', content: '论坛的无障碍阅读模式很贴心，字体可以调大，对老年人很友好。', likes: 64, replies: 8 },
+            { nickname: '铁马冰河', time: '2026-04-16 14:55', tag: '讨论', content: '临海冬天的雪景真的太美了，去年论坛上有人拍的雪后紫阳街简直是水墨画！', likes: 187, replies: 13 },
+            { nickname: '春风十里', time: '2026-04-16 14:08', tag: '精彩', content: '感谢论坛的志愿者团队，上周组织的灵湖环保公益活动非常有意义！', likes: 243, replies: 20 },
+            { nickname: '独钓寒江', time: '2026-04-16 13:22', tag: '观点', content: '建议论坛推出一个'临海方言'板块，现在很多小孩子都不会说家乡话了。', likes: 92, replies: 30 },
+            { nickname: '花间一壶酒', time: '2026-04-16 12:36', tag: '好评', content: '论坛的纯净氛围真的难得，管理团队很用心，赞一个！', likes: 76, replies: 1 },
+            { nickname: '壮志凌云', time: '2026-04-16 11:48', tag: '讨论', content: '请问临海现在哪家健身房性价比比较高？求推荐！', likes: 28, replies: 14 },
+            { nickname: '南风知我意', time: '2026-04-16 10:53', tag: '热门', content: '论坛上那篇关于临海小吃的帖子太诱人了，看得我口水直流！决定周末就去打卡！', likes: 358, replies: 27 },
+            { nickname: '雨夜星辰', time: '2026-04-16 10:05', tag: '热议', content: '临海的教育资源这两年明显提升了，论坛上家长们分享的经验帖很有参考价值。', likes: 156, replies: 19 },
+            { nickname: '金色麦田', time: '2026-04-16 09:15', tag: '好评', content: '作为新临海人，通过论坛认识了一座城，也认识了一群可爱的临海人。', likes: 221, replies: 10 },
+        ];
+        // 排序：按时间降序
+        commentData.sort((a, b) => new Date(b.time) - new Date(a.time));
+        const commentList = document.getElementById('commentList');
+        const avatarColors = ['#0EA5E9', '#F59E0B', '#10B981', '#8B5CF6', '#EF4444', '#EC4899', '#14B8A6', '#F97316'];
+        const tagIcons = { '热议': '🔥', '理性': '💡', '热门': '⚡', '观点': '💭', '精彩': '✨', '讨论': '💬', '催更': '⏰', '好评': '👍' };
+        commentData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'comment-card';
+            const avatarColor = avatarColors[index % avatarColors.length];
+            const avatarChar = item.nickname.charAt(0);
+            const tagIcon = tagIcons[item.tag] || '💬';
+            const dateParts = item.time.split(' ')[0].split('-');
+            const displayDate = `${dateParts[1]}-${dateParts[2]}`;
+            card.innerHTML = `
+                <div class="comment-header">
+                    <span class="comment-avatar" style="background: linear-gradient(135deg, ${avatarColor}, ${avatarColor}cc);">${avatarChar}</span>
+                    <span class="comment-nickname">${item.nickname}</span>
+                    <span class="comment-time">${item.time}</span>
+                </div>
+                <span class="comment-tag">${tagIcon} ${item.tag}</span>
+                <p class="comment-body">${item.content}</p>
+                <div class="comment-footer">
+                    <span class="reply-btn">↩ 回复</span>
+                    <span class="like-btn">👍 ${item.likes}</span>
+                    <span>💬 ${item.replies}</span>
+                </div>
+            `;
+            commentList.appendChild(card);
+        });
+    </script>
+</body>
+</html>
